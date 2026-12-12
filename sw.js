@@ -3,6 +3,11 @@
 const CACHE = 'd1d2dopamine-site-v22';
 const PREFIX = 'd1d2dopamine-site-';
 const SKYLINE = 'assets/skyline-lines.png';
+const VERSIONED = [
+  'styles.css?v=v22',
+  'site.js?v=v20',
+  'assets/avatar-d1d2.png?v=v18',
+];
 const SHELL = [
   './',
   'index.html',
@@ -11,11 +16,17 @@ const SHELL = [
   'projects-ru.html',
   'about.html',
   'about-ru.html',
-  'styles.css?v=v22',
-  'site.js?v=v20',
-  'assets/avatar-d1d2.png?v=v18',
+  ...VERSIONED,
   SKYLINE,
 ];
+
+// A new page can arrive before its matching worker has finished installing.
+async function updatePage(cache, request, response) {
+  const page = await response.clone().text();
+  if (VERSIONED.every(path => page.includes('"' + path + '"'))) {
+    await cache.put(request, response);
+  }
+}
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -49,7 +60,9 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(CACHE);
       try {
         const fresh = await fetch(new Request(req, { cache: 'no-cache' }));
-        if (fresh.ok) event.waitUntil(cache.put(req, fresh.clone()));
+        if (fresh.ok && fresh.headers.get('content-type')?.includes('text/html')) {
+          event.waitUntil(updatePage(cache, req, fresh.clone()).catch(() => {}));
+        }
         return fresh;
       } catch (err) {
         const cached = await cache.match(req);
