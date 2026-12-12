@@ -32,11 +32,18 @@ test -z "$(git ls-files --others --exclude-standard -- '*.html')"
 node --check site.js
 node --check sw.js
 python3 -B scripts/check_links.py
+python3 -B scripts/test_ikna_downloads.py -v
 ```
 
 Both Git checks should pass without output. [The link checker](scripts/check_links.py) verifies local files, project links, language pairs and offline asset URLs without contacting external sites.
 
 [Check portfolio](.github/workflows/portfolio-check.yml) runs on pushes to `work/*` branches that contain the workflow, such as `work/mobile`. It skips `main`, tags and nested names like `work/mobile/test`. A green run does not publish to GitHub Pages or test a browser.
+
+## Before an ikna release
+
+The English and Russian home and project pages each link to [five release filenames](scripts/ikna-downloads.txt). The link checker compares all 20 buttons with this list. The test renames each target in memory and checks that the mismatch is caught. Neither command contacts GitHub or verifies a built file.
+
+Before publishing ikna, compare its `tools/ci/ikna-downloads.txt` with this list and check the actual build outputs in the ikna repository. Keep both lists identical: one filename per line, sorted, with a final newline. If a name must change, update both lists and [the page generator](scripts/build.py), regenerate the pages and run the checks above.
 
 ## Try it offline
 

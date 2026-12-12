@@ -7,6 +7,9 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+IKNA_MANIFEST = "scripts/ikna-downloads.txt"
+IKNA_URL = "https://github.com/d1d2dopamine/ikna/releases/latest/download/"
+IKNA_PAGES = ("index.html", "ru.html", "projects.html", "projects-ru.html")
 
 
 def project_file(name: str) -> Path:
@@ -49,6 +52,23 @@ def check_stylesheet():
     return assets
 
 
+def check_ikna_downloads(pages):
+    """Match the four sets of download buttons to the release filenames, offline."""
+    names = project_file(IKNA_MANIFEST).read_text(encoding="ascii").splitlines()
+    if (len(names) != 5 or names != sorted(set(names))
+            or not all(re.fullmatch(r"ikna-[A-Za-z0-9._-]+", name) for name in names)):
+        raise ValueError(f"{IKNA_MANIFEST}: expected five distinct, sorted ikna filenames")
+
+    for name in IKNA_PAGES:
+        if name not in pages:
+            raise ValueError(f"Missing download page: {name}")
+        actual = sorted(pages[name].downloads)
+        if actual != names:
+            raise ValueError(f"{name}: ikna downloads differ from {IKNA_MANIFEST}\n"
+                             f"Expected: {names}\nFound: {actual}")
+    return len(names) * len(IKNA_PAGES)
+
+
 class Page(HTMLParser):
     def __init__(self, path: Path):
         super().__init__()
@@ -63,6 +83,7 @@ class Page(HTMLParser):
         self.capture = None
         self.label = ""
         self.links = []
+        self.downloads = []
         self.alternates = {}
         self.current = []
         self.switches = []
@@ -89,6 +110,8 @@ class Page(HTMLParser):
             self.catalog = True
         if tag == "details" and "project-jump" in a.get("class", "").split():
             self.in_index = True
+        if tag == "a" and (a.get("href") or "").startswith(IKNA_URL):
+            self.downloads.append(a["href"].removeprefix(IKNA_URL))
         if tag == "a" and self.in_index:
             link = a.get("href", "")
             if not link.startswith("#"):
@@ -145,6 +168,7 @@ class Page(HTMLParser):
 
 def main():
     pages = {p.name: Page(p) for p in ROOT.glob("*.html")}
+    downloads = check_ikna_downloads(pages)
     assets = check_stylesheet()
     worker = project_file("sw.js").read_text(encoding="utf-8")
     keys = set(re.findall(r"""['"]([^'"\s]+\?v=[^'"\s]+)['"]""", worker))
@@ -168,7 +192,8 @@ def main():
             if (target in ("styles.css", "site.js", "assets/avatar-d1d2.png")
                     and f"{target}?{url.query}" not in keys):
                 raise ValueError(f"{page.name}: {link!r} is not in sw.js")
-    print(f"Checked {len(pages)} pages, {links} local links, {fragments} fragments, {assets} CSS assets")
+    print(f"Checked {len(pages)} pages, {links} local links, {fragments} fragments, "
+          f"{assets} CSS assets, {downloads} ikna download links")
 
 
 if __name__ == "__main__":

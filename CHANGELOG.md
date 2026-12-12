@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-[These changes](https://github.com/d1d2dopamine/d1d2dopamine.github.io/compare/5a398b8a736dfcaf8df832e76506ef5c756b0e99...f817935afdf63ebf9a15ad59720fadcb52c5f9fc) are on `work/portfolio-mobile-20261212`, not the live site.
+[The initial site changes](https://github.com/d1d2dopamine/d1d2dopamine.github.io/compare/5a398b8a736dfcaf8df832e76506ef5c756b0e99...f817935afdf63ebf9a15ad59720fadcb52c5f9fc) are on `work/portfolio-mobile-20261212`, not the live site.
 
 ### Navigation
 
@@ -19,3 +19,5 @@
 ### Checks
 
 [GitHub Actions](.github/workflows/portfolio-check.yml) rebuilds seven pages and checks JavaScript syntax, local links, language pairs and offline asset URLs on pushes to any `work/*` branch that contains this workflow. It doesn't publish the site.
+
+The checks now flag missing, duplicate or renamed ikna downloads on both language versions of Home and Projects. A [regression test](scripts/test_ikna_downloads.py) tries each of the 20 links with a changed filename.

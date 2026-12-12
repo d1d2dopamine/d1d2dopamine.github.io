@@ -28,5 +28,7 @@ jobs:
           node --check site.js
           node --check sw.js
 
-      - name: Check internal links, language pairs and offline asset URLs
-        run: python3 -B scripts/check_links.py
+      - name: Check local links, languages, offline assets and ikna download names
+        run: |
+          python3 -B scripts/check_links.py
+          python3 -B scripts/test_ikna_downloads.py -v
