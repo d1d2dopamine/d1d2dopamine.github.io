@@ -8,7 +8,7 @@ const VERSIONED = [
   'site.js?v=v20',
   'assets/avatar-d1d2.png?v=v18',
 ];
-const SHELL = [
+const PAGES = [
   './',
   'index.html',
   'ru.html',
@@ -16,16 +16,29 @@ const SHELL = [
   'projects-ru.html',
   'about.html',
   'about-ru.html',
-  ...VERSIONED,
-  SKYLINE,
 ];
+const SHELL = [...PAGES, ...VERSIONED, SKYLINE];
+
+function isDocument(response) {
+  return response?.status === 200 && !response.redirected &&
+    response.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase() === 'text/html';
+}
 
 // A new page can arrive before its matching worker has finished installing.
-async function updatePage(cache, request, response) {
+async function matchesShell(response) {
   const page = await response.clone().text();
-  if (VERSIONED.every(path => page.includes('"' + path + '"'))) {
-    await cache.put(request, response);
-  }
+  return page.includes('</html>') && VERSIONED.every(path => page.includes('"' + path + '"'));
+}
+
+async function updatePage(cache, request, response) {
+  if (await matchesShell(response)) await cache.put(request, response);
+}
+
+async function savedPage(cache, request, url) {
+  const scope = self.registration.scope;
+  if (url.search || !PAGES.some(path => new URL(path, scope).pathname === url.pathname)) return;
+  const saved = await cache.match(request);
+  if (isDocument(saved) && await matchesShell(saved)) return saved;
 }
 
 self.addEventListener('install', event => {
@@ -60,7 +73,12 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(CACHE);
       try {
         const fresh = await fetch(new Request(req, { cache: 'no-cache' }));
-        if (fresh.ok && fresh.headers.get('content-type')?.includes('text/html')) {
+        // Temporary hosting errors resolve fetch instead of rejecting it.
+        if (!fresh.redirected && [500, 502, 503, 504].includes(fresh.status)) {
+          const saved = await savedPage(cache, req, url).catch(() => null);
+          return saved || fresh;
+        }
+        if (isDocument(fresh)) {
           event.waitUntil(updatePage(cache, req, fresh.clone()).catch(() => {}));
         }
         return fresh;
