@@ -5,6 +5,8 @@
 - **Geologica**: Designed by Monokrom Skriftforlag AS, distributed under the SIL Open Font License 1.1 (`assets/fonts/geologica-*.ttf`).
 - **IBM Plex Mono**: Designed by Bold Monday and IBM, distributed under the SIL Open Font License 1.1 (`assets/fonts/ibm-plex-mono-medium.ttf`).
 
+The WOFF2 copies were made with FontTools 4.57.0 without removing any glyphs. The original TTF files remain as fallbacks.
+
 ## Imagery
 
 - `assets/background-night.jpg`: Author-supplied night-city photograph used as the fixed site background.

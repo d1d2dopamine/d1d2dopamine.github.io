@@ -1,6 +1,7 @@
 @font-face {
   font-family: "Geologica";
-  src: url("assets/fonts/geologica-regular.ttf") format("truetype");
+  src: url("assets/fonts/geologica-regular.woff2") format("woff2"),
+       url("assets/fonts/geologica-regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +9,8 @@
 
 @font-face {
   font-family: "Geologica";
-  src: url("assets/fonts/geologica-medium.ttf") format("truetype");
+  src: url("assets/fonts/geologica-medium.woff2") format("woff2"),
+       url("assets/fonts/geologica-medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -16,7 +18,8 @@
 
 @font-face {
   font-family: "Geologica";
-  src: url("assets/fonts/geologica-semibold.ttf") format("truetype");
+  src: url("assets/fonts/geologica-semibold.woff2") format("woff2"),
+       url("assets/fonts/geologica-semibold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -24,7 +27,8 @@
 
 @font-face {
   font-family: "IBM Plex Mono";
-  src: url("assets/fonts/ibm-plex-mono-medium.ttf") format("truetype");
+  src: url("assets/fonts/ibm-plex-mono-medium.woff2") format("woff2"),
+       url("assets/fonts/ibm-plex-mono-medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;

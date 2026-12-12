@@ -419,8 +419,8 @@ def render_head(lang: str, page: str) -> str:
   <link rel="icon" type="image/x-icon" href="favicon.ico?v={ASSET_V}">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v={ASSET_V}">
   <link rel="manifest" href="site.webmanifest?v={ASSET_V}">
-  <link rel="preload" href="assets/fonts/geologica-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/geologica-semibold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/geologica-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geologica-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v={STYLE_V}">
 </head>"""
 
