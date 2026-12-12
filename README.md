@@ -36,7 +36,7 @@ python3 -B scripts/check_links.py
 
 Both Git checks should pass without output. [The link checker](scripts/check_links.py) verifies local files, project links, language pairs and offline asset URLs without contacting external sites.
 
-[Check portfolio](.github/workflows/portfolio-check.yml) runs these checks on pushes to `work/portfolio-mobile-20261212`. A green run does not publish to GitHub Pages or test a browser.
+[Check portfolio](.github/workflows/portfolio-check.yml) runs on pushes to `work/*` branches that contain the workflow, such as `work/mobile`. It skips `main`, tags and nested names like `work/mobile/test`. A green run does not publish to GitHub Pages or test a browser.
 
 ## Try it offline
 

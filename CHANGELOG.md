@@ -18,4 +18,4 @@
 
 ### Checks
 
-[GitHub Actions](.github/workflows/portfolio-check.yml) rebuilds seven pages and checks JavaScript syntax, local links, language pairs and offline asset URLs on each push to this branch. It doesn't publish the site.
+[GitHub Actions](.github/workflows/portfolio-check.yml) rebuilds seven pages and checks JavaScript syntax, local links, language pairs and offline asset URLs on pushes to any `work/*` branch that contains this workflow. It doesn't publish the site.

@@ -3,7 +3,7 @@ name: Check portfolio
 on:
   push:
     branches:
-      - work/portfolio-mobile-20261212
+      - 'work/*'
 
 permissions:
   contents: read
