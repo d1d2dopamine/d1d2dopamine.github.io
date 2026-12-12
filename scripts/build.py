@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://d1d2dopamine.is-a.dev"
 ASSET_V = "v18"
 ERROR_ASSET_V = "v17"
-STYLE_V = "v21"
-SCRIPT_V = "v19"
+STYLE_V = "v22"
+SCRIPT_V = "v20"
 PROJECT_TECH = {
     "ikna": [
         ("assets/tech/android.png", "Android 10+"),
@@ -102,6 +102,7 @@ CONTENT = {
         "projects_page": {
             "title": "Projects",
             "intro": "Open-source apps, statistical simulation tools, and reproducible research.",
+            "jump": "Jump to a project",
             "filters": [("all", "All"), ("app", "Apps"), ("research", "Research"), ("tool", "Tools")],
         },
         "flagship": {
@@ -255,6 +256,7 @@ CONTENT = {
         "projects_page": {
             "title": "Проекты",
             "intro": "Приложения с открытым исходным кодом, инструменты моделирования и воспроизводимые исследования.",
+            "jump": "Перейти к проекту",
             "filters": [("all", "Все"), ("app", "Приложения"), ("research", "Исследования"), ("tool", "Инструменты")],
         },
         "flagship": {
@@ -462,11 +464,32 @@ def render_footer(lang: str, page: str) -> str:
 """
 
 
+def project_id(project: dict) -> str:
+    # Repository names are shared across locales, unlike display text.
+    return escape(project["url"].rstrip("/").rsplit("/", 1)[-1].lower())
+
+
+def render_project_jump(lang: str) -> str:
+    c = CONTENT[lang]
+    label = escape(c["projects_page"]["jump"])
+    items = [c["flagship"], *c["projects"]]
+    links = "\n            ".join(
+        f'<a href="#{project_id(p)}">{escape(p["name"])}</a>'
+        for p in sorted(items, key=lambda p: p["category"])
+    )
+    return f"""        <details class="project-jump">
+          <summary>{label}</summary>
+          <nav aria-label="{label}">
+            {links}
+          </nav>
+        </details>"""
+
+
 def render_flagship(lang: str, heading_tag: str = "h3") -> str:
     f = CONTENT[lang]["flagship"]
     tech = render_tech_icons(f["name"])
     download = f["release_url"] + "/download/"
-    return f"""      <article class="flagship" data-category="{f['category']}">
+    return f"""      <article class="flagship" id="{project_id(f)}" tabindex="-1" data-category="{f['category']}">
         <div>
           <div class="flagship-head">
             <img class="flagship-icon" src="assets/ikna-icon.png" alt="" width="40" height="40">
@@ -506,7 +529,7 @@ def render_project_cards(lang: str, heading_tag: str = "h3") -> str:
             f'<a href="{url}" rel="noopener" aria-label="{escape(label)}: {escape(p["name"])}">{escape(label)} ↗</a>'
             for label, url in p["links"]
         )
-        rows.append(f"""        <li class="dossier-row" data-category="{p['category']}">
+        rows.append(f"""        <li class="dossier-row" id="{project_id(p)}" tabindex="-1" data-category="{p['category']}">
           <div class="dossier-main">
             <{heading_tag}><a href="{p['url']}" rel="noopener">{escape(p['name'])}</a></{heading_tag}>
             <div class="dossier-meta">
@@ -588,6 +611,7 @@ def build_projects(lang: str) -> str:
       <div class="container">
         <h1>{escape(pp['title'])}</h1>
         <p class="page-intro">{escape(pp['intro'])}</p>
+{render_project_jump(lang)}
         <div class="filter-bar" data-filter-bar role="group" aria-label="{escape(pp['title'])}" hidden>
           {''.join(filters)}
         </div>

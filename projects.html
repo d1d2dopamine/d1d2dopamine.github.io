@@ -31,7 +31,7 @@
   <link rel="manifest" href="site.webmanifest?v=v18">
   <link rel="preload" href="assets/fonts/geologica-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geologica-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=v21">
+  <link rel="stylesheet" href="styles.css?v=v22">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -58,6 +58,18 @@
       <div class="container">
         <h1>Projects</h1>
         <p class="page-intro">Open-source apps, statistical simulation tools, and reproducible research.</p>
+        <details class="project-jump">
+          <summary>Jump to a project</summary>
+          <nav aria-label="Jump to a project">
+            <a href="#ikna">ikna</a>
+            <a href="#vespian">vespian</a>
+            <a href="#kyorin">Kyorin</a>
+            <a href="#mvs-analyzer">MVS Analyzer</a>
+            <a href="#allostatic-sprint-hypothesis">Allostatic Sprint Hypothesis</a>
+            <a href="#trial3lib">trial3lib</a>
+            <a href="#gitctap">Gitctap</a>
+          </nav>
+        </details>
         <div class="filter-bar" data-filter-bar role="group" aria-label="Projects" hidden>
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter-btn" data-filter="app" aria-pressed="false">Apps</button><button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research</button><button type="button" class="filter-btn" data-filter="tool" aria-pressed="false">Tools</button>
         </div>
@@ -66,7 +78,7 @@
 
     <section>
       <div class="container">
-      <article class="flagship" data-category="app">
+      <article class="flagship" id="ikna" tabindex="-1" data-category="app">
         <div>
           <div class="flagship-head">
             <img class="flagship-icon" src="assets/ikna-icon.png" alt="" width="40" height="40">
@@ -102,7 +114,7 @@
     <section class="section">
       <div class="container">
 <ul class="dossier-list">
-        <li class="dossier-row" data-category="research">
+        <li class="dossier-row" id="mvs-analyzer" tabindex="-1" data-category="research">
           <div class="dossier-main">
             <h2><a href="https://github.com/d1d2dopamine/MVS-analyzer" rel="noopener">MVS Analyzer</a></h2>
             <div class="dossier-meta">
@@ -116,7 +128,7 @@
           </div>
           <div class="dossier-links"><a href="https://github.com/d1d2dopamine/MVS-analyzer" rel="noopener" aria-label="GitHub: MVS Analyzer">GitHub ↗</a></div>
         </li>
-        <li class="dossier-row" data-category="research">
+        <li class="dossier-row" id="allostatic-sprint-hypothesis" tabindex="-1" data-category="research">
           <div class="dossier-main">
             <h2><a href="https://github.com/d1d2dopamine/allostatic-sprint-hypothesis" rel="noopener">Allostatic Sprint Hypothesis</a></h2>
             <div class="dossier-meta">
@@ -130,7 +142,7 @@
           </div>
           <div class="dossier-links"><a href="https://github.com/d1d2dopamine/allostatic-sprint-hypothesis" rel="noopener" aria-label="GitHub: Allostatic Sprint Hypothesis">GitHub ↗</a><a href="https://zenodo.org/records/21304761" rel="noopener" aria-label="Zenodo: Allostatic Sprint Hypothesis">Zenodo ↗</a></div>
         </li>
-        <li class="dossier-row" data-category="app">
+        <li class="dossier-row" id="vespian" tabindex="-1" data-category="app">
           <div class="dossier-main">
             <h2><a href="https://github.com/d1d2dopamine/vespian" rel="noopener">vespian</a></h2>
             <div class="dossier-meta">
@@ -144,7 +156,7 @@
           </div>
           <div class="dossier-links"><a href="https://github.com/d1d2dopamine/vespian" rel="noopener" aria-label="GitHub: vespian">GitHub ↗</a></div>
         </li>
-        <li class="dossier-row" data-category="app">
+        <li class="dossier-row" id="kyorin" tabindex="-1" data-category="app">
           <div class="dossier-main">
             <h2><a href="https://github.com/d1d2dopamine/kyorin" rel="noopener">Kyorin</a></h2>
             <div class="dossier-meta">
@@ -158,7 +170,7 @@
           </div>
           <div class="dossier-links"><a href="https://github.com/d1d2dopamine/kyorin" rel="noopener" aria-label="GitHub: Kyorin">GitHub ↗</a></div>
         </li>
-        <li class="dossier-row" data-category="tool">
+        <li class="dossier-row" id="trial3lib" tabindex="-1" data-category="tool">
           <div class="dossier-main">
             <h2><a href="https://github.com/d1d2dopamine/trial3lib" rel="noopener">trial3lib</a></h2>
             <div class="dossier-meta">
@@ -172,7 +184,7 @@
           </div>
           <div class="dossier-links"><a href="https://github.com/d1d2dopamine/trial3lib" rel="noopener" aria-label="GitHub: trial3lib">GitHub ↗</a></div>
         </li>
-        <li class="dossier-row" data-category="tool">
+        <li class="dossier-row" id="gitctap" tabindex="-1" data-category="tool">
           <div class="dossier-main">
             <h2><a href="https://github.com/d1d2dopamine/Gitctap" rel="noopener">Gitctap</a></h2>
             <div class="dossier-meta">
@@ -190,6 +202,6 @@
       </div>
     </section>
   </main>
-  <script src="site.js?v=v19" defer></script>
+  <script src="site.js?v=v20" defer></script>
 </body>
 </html>

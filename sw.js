@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'd1d2dopamine-site-v21';
+const CACHE = 'd1d2dopamine-site-v22';
 const PREFIX = 'd1d2dopamine-site-';
 const SKYLINE = 'assets/skyline-lines.png';
 const SHELL = [
@@ -11,8 +11,8 @@ const SHELL = [
   'projects-ru.html',
   'about.html',
   'about-ru.html',
-  'styles.css?v=v21',
-  'site.js?v=v19',
+  'styles.css?v=v22',
+  'site.js?v=v20',
   'assets/avatar-d1d2.png?v=v18',
   SKYLINE,
 ];
