@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://d1d2dopamine.is-a.dev"
 ASSET_V = "v18"
 ERROR_ASSET_V = "v17"
-STYLE_V = "v20"
+STYLE_V = "v21"
+SCRIPT_V = "v19"
 PROJECT_TECH = {
     "ikna": [
         ("assets/tech/android.png", "Android 10+"),
@@ -29,6 +30,9 @@ PROJECT_TECH = {
         ("assets/tech/android.png", "Android"),
         ("assets/tech/health.png", "Health Connect"),
     ],
+    "Kyorin": [
+        ("assets/tech/android.png", "Android"),
+    ],
     "trial3lib": [
         ("assets/tech/kotlin.png", "Kotlin"),
         ("assets/tech/compose.svg", "Jetpack Compose"),
@@ -48,7 +52,7 @@ def render_tech_icons(name: str) -> str:
     for src, tip in items:
         etip = escape(tip)
         parts.append(
-            f'<span class="tech-icon" data-tip="{etip}" title="{etip}" aria-label="{etip}" tabindex="0">'
+            f'<span class="tech-icon" role="img" data-tip="{etip}" title="{etip}" aria-label="{etip}" tabindex="0">'
             f'<img src="{src}" alt="" width="16" height="16" loading="lazy">'
             f'</span>'
         )
@@ -70,6 +74,7 @@ CONTENT = {
         "alt_locale": "ru_RU",
         "other_lang": "ru",
         "other_label": "RU",
+        "switch_label": "Switch to Russian (RU)",
         "skip": "Skip to content",
         "nav_label": "Primary navigation",
         "nav": {"home": "Home", "projects": "Projects", "about": "About"},
@@ -150,6 +155,16 @@ CONTENT = {
                 "links": [("GitHub", "https://github.com/d1d2dopamine/vespian")],
             },
             {
+                "name": "Kyorin",
+                "category": "app",
+                "category_label": "App",
+                "stack": "Android · Rust",
+                "url": "https://github.com/d1d2dopamine/kyorin",
+                "desc": "An independent Android fork of Starling, a Minecraft: Java Edition client written in Rust.",
+                "context": "I test how the camera responds to touch, watch for stutters and measure how hot the phone gets.",
+                "links": [("GitHub", "https://github.com/d1d2dopamine/kyorin")],
+            },
+            {
                 "name": "trial3lib",
                 "category": "tool",
                 "category_label": "Tool",
@@ -212,6 +227,7 @@ CONTENT = {
         "alt_locale": "en_US",
         "other_lang": "en",
         "other_label": "EN",
+        "switch_label": "Перейти на английский (EN)",
         "skip": "К содержанию",
         "nav_label": "Основная навигация",
         "nav": {"home": "Главная", "projects": "Проекты", "about": "Обо мне"},
@@ -290,6 +306,16 @@ CONTENT = {
                 "desc": "Локальная модель сна для Android. Считывает данные Health Connect на устройстве, оценивает вероятное окно засыпания и показывает уверенность прогноза.",
                 "context": "Оценивает, когда сон вероятен именно сегодня, вместо жёстко заданного времени отбоя.",
                 "links": [("GitHub", "https://github.com/d1d2dopamine/vespian")],
+            },
+            {
+                "name": "Kyorin",
+                "category": "app",
+                "category_label": "Приложение",
+                "stack": "Android · Rust",
+                "url": "https://github.com/d1d2dopamine/kyorin",
+                "desc": "Клиент Minecraft: Java Edition для Android на Rust. Независимый форк Starling.",
+                "context": "Проверяю, как камера реагирует на касания, насколько плавно идёт игра и как сильно греется телефон.",
+                "links": [("GitHub", "https://github.com/d1d2dopamine/kyorin")],
             },
             {
                 "name": "trial3lib",
@@ -423,14 +449,14 @@ def render_header(lang: str, page: str) -> str:
         <a class="icon-link" href="https://github.com/d1d2dopamine" rel="me noopener" aria-label="GitHub" title="GitHub">{GITHUB_SVG}</a>
         <a class="icon-link" href="https://x.com/d1d2dopamine" rel="me noopener" aria-label="X" title="X">{X_SVG}</a>
         <a class="icon-link" href="mailto:d1d2dopamine@gmail.com" aria-label="{escape(c['email_label'])}" title="{escape(c['email_label'])}">{MAIL_SVG}</a>
-        <a class="lang-switch" href="{other_href}" hreflang="{other}" aria-label="Switch language to {c['other_label']}">{c['other_label']}</a>
+        <a class="lang-switch" href="{other_href}" hreflang="{other}" aria-label="{escape(c['switch_label'])}">{c['other_label']}</a>
       </div>
     </div>
   </header>"""
 
 
 def render_footer(lang: str, page: str) -> str:
-    return f"""  <script src="site.js?v={ASSET_V}" defer></script>
+    return f"""  <script src="site.js?v={SCRIPT_V}" defer></script>
 </body>
 </html>
 """
@@ -449,6 +475,13 @@ def render_flagship(lang: str, heading_tag: str = "h3") -> str:
             </div>
           </div>
           <p class="flagship-desc">{escape(f['desc'])}</p>
+          <div class="flagship-actions" id="ikna-downloads" role="group" aria-label="{escape(CONTENT[lang]['hero']['cta_primary'])}" tabindex="-1">
+            <a class="btn btn-primary" href="{download}ikna-android-arm64.apk" rel="noopener">{escape(f['cta_android'])}</a>
+            <a class="btn btn-primary" href="{download}ikna-windows-x64-setup.exe" rel="noopener">Windows x64</a>
+            <a class="btn btn-primary" href="{download}ikna-linux-x86_64.AppImage" rel="noopener">Linux AppImage</a>
+          </div>
+          <p class="flagship-download-note">{escape(f['install_hint'])}</p>
+          <p class="flagship-download-note"><a href="{download}ikna-android-legacy32.apk" rel="noopener">{escape(f['cta_android_legacy'])}</a> · <a href="{download}ikna-windows-x64-portable.zip" rel="noopener">Windows portable ZIP</a> · <a href="{f['release_url']}" rel="noopener">{escape(f['cta_release'])}</a> · <a href="{f['url']}" rel="noopener">{escape(f['cta_repo'])}</a></p>
           <figure class="flagship-example">
             <figcaption>{escape(f['example_label'])}</figcaption>
             <p lang="es">El viaje fue largo; <strong>sin embargo</strong>, valió la pena.</p>
@@ -458,13 +491,6 @@ def render_flagship(lang: str, heading_tag: str = "h3") -> str:
             <span class="tag tag-accent">{escape(f['category_label'])}</span>
             {tech}
           </div>
-          <div class="flagship-actions">
-            <a class="btn btn-primary" href="{download}ikna-android-arm64.apk" rel="noopener">{escape(f['cta_android'])}</a>
-            <a class="btn btn-primary" href="{download}ikna-windows-x64-setup.exe" rel="noopener">Windows x64</a>
-            <a class="btn btn-primary" href="{download}ikna-linux-x86_64.AppImage" rel="noopener">Linux AppImage</a>
-          </div>
-          <p class="flagship-download-note">{escape(f['install_hint'])}</p>
-          <p class="flagship-download-note"><a href="{download}ikna-android-legacy32.apk" rel="noopener">{escape(f['cta_android_legacy'])}</a> · <a href="{download}ikna-windows-x64-portable.zip" rel="noopener">Windows portable ZIP</a> · <a href="{f['release_url']}" rel="noopener">{escape(f['cta_release'])}</a> · <a href="{f['url']}" rel="noopener">{escape(f['cta_repo'])}</a></p>
         </div>
         <figure class="flagship-media">
           <img src="assets/ikna-banner.png" alt="ikna — know / don’t know. we handle the rest." width="1600" height="500" loading="eager">
@@ -477,7 +503,7 @@ def render_project_cards(lang: str, heading_tag: str = "h3") -> str:
     for p in CONTENT[lang]["projects"]:
         tech = render_tech_icons(p["name"])
         links = "".join(
-            f'<a href="{url}" rel="noopener">{escape(label)} ↗</a>'
+            f'<a href="{url}" rel="noopener" aria-label="{escape(label)}: {escape(p["name"])}">{escape(label)} ↗</a>'
             for label, url in p["links"]
         )
         rows.append(f"""        <li class="dossier-row" data-category="{p['category']}">
@@ -504,7 +530,7 @@ def build_home(lang: str) -> str:
     return f"""{render_head(lang, "home")}
 <body>
 {render_header(lang, "home")}
-  <main id="content">
+  <main id="content" tabindex="-1">
     <section class="hero-wrap">
       <div class="container">
         <div class="hero-stage">
@@ -512,6 +538,10 @@ def build_home(lang: str) -> str:
             <h1>d1d2dopamine</h1>
             <p class="hero-lead">{escape(h['lead'])}</p>
             <p class="hero-note">{escape(h['note'])}</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#ikna-downloads">{escape(h['cta_primary'])}</a>
+              <a class="btn btn-ghost" href="{ROUTES[lang]['projects']}">{escape(h['cta_secondary'])}</a>
+            </div>
           </div>
         </div>
       </div>
@@ -553,7 +583,7 @@ def build_projects(lang: str) -> str:
     return f"""{render_head(lang, "projects")}
 <body>
 {render_header(lang, "projects")}
-  <main id="content">
+  <main id="content" tabindex="-1">
     <section class="page-header">
       <div class="container">
         <h1>{escape(pp['title'])}</h1>
@@ -593,7 +623,7 @@ def build_about(lang: str) -> str:
     return f"""{render_head(lang, "about")}
 <body>
 {render_header(lang, "about")}
-  <main id="content">
+  <main id="content" tabindex="-1">
     <section class="page-header">
       <div class="container">
         <h1>{escape(ap['title'])}</h1>

@@ -45,7 +45,7 @@
 
   --text: #E6E8EC;
   --text-soft: #B4BCC8;
-  --muted: #7E8796;
+  --muted: #818A99;
 
   --accent: #8BA6C4;
   --accent-bright: #B0C7DF;
@@ -67,6 +67,8 @@
 
 html {
   min-height: 100%;
+  /* Keep skip links and keyboard focus below the sticky header. */
+  scroll-padding-top: 76px;
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
@@ -260,6 +262,10 @@ a:hover {
 main {
   flex: 1;
   padding-bottom: 96px;
+}
+
+main:focus-visible {
+  outline-offset: -2px;
 }
 
 /* Open Editorial Hero */
@@ -892,8 +898,30 @@ main {
 }
 
 @media (max-width: 720px) {
+  html {
+    scroll-padding-top: 130px;
+  }
+
   .container {
     width: calc(100% - 32px);
+  }
+
+  .filter-btn,
+  .lang-switch,
+  .primary-nav a,
+  .dossier-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .brand,
+  .lang-switch,
+  .icon-link {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
   }
 
   .header-inner {
@@ -938,6 +966,31 @@ main {
 }
 
 @media (max-width: 480px) {
+  .flagship-actions .btn {
+    flex: 1 1 132px;
+    padding-inline: 8px;
+  }
+
+  .flagship-actions .btn:first-child {
+    flex-basis: 100%;
+  }
+
+  .flagship .tech-icon:last-child::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+
+  .hero-stage .hero-actions {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .hero-stage .hero-actions .btn {
+    width: auto;
+    padding-inline: 12px;
+  }
+
   .container {
     width: calc(100% - 24px);
   }
@@ -954,6 +1007,16 @@ main {
 
   .hero-actions .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 480px) {
+  .site-header {
+    position: static;
+  }
+
+  html {
+    scroll-padding-top: 8px;
   }
 }
 

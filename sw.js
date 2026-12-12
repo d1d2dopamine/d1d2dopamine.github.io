@@ -11,8 +11,8 @@ const SHELL = [
   'projects-ru.html',
   'about.html',
   'about-ru.html',
-  'styles.css?v=v20',
-  'site.js?v=v18',
+  'styles.css?v=v21',
+  'site.js?v=v19',
   'assets/avatar-d1d2.png?v=v18',
   SKYLINE,
 ];
