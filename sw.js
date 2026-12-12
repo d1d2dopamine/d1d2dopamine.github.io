@@ -63,9 +63,9 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(req);
-    // Reuse fresh HTTP image responses; still revalidate versioned assets.
-    const update = fetch(req.destination === 'image' && !url.search
-      ? req : new Request(req, { cache: 'no-cache' }));
+    // Reuse fresh images and fonts; still revalidate versioned assets.
+    const media = req.destination === 'image' || req.destination === 'font';
+    const update = fetch(media && !url.search ? req : new Request(req, { cache: 'no-cache' }));
     // A hit can finish respondWith before the network response arrives.
     event.waitUntil(update.then(fresh => {
       if (fresh.ok) return cache.put(req, cached ? fresh : fresh.clone());
