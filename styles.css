@@ -397,6 +397,10 @@ main {
   background: var(--surface);
 }
 
+.flagship[hidden] {
+  display: none;
+}
+
 .flagship-head {
   display: flex;
   align-items: center;
@@ -434,10 +438,32 @@ main {
   line-height: 1.62;
 }
 
-.flagship-note {
-  margin: 10px 0 0;
+.flagship-example {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-chip);
+  color: var(--text-soft);
+}
+
+.flagship-example figcaption,
+.flagship-download-note {
   color: var(--muted);
   font-size: 14px;
+}
+
+.flagship-example p,
+.flagship-download-note {
+  margin: 8px 0 0;
+}
+
+.flagship-example strong,
+.flagship-download-note a {
+  color: var(--accent-bright);
+}
+
+.flagship-download-note a {
+  text-decoration: underline;
 }
 
 .meta-row {

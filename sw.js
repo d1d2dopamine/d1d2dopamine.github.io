@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'd1d2dopamine-site-v18';
+const CACHE = 'd1d2dopamine-site-v20';
 const PREFIX = 'd1d2dopamine-site-';
 const SHELL = [
   './',
@@ -10,7 +10,7 @@ const SHELL = [
   'projects-ru.html',
   'about.html',
   'about-ru.html',
-  'styles.css?v=v18',
+  'styles.css?v=v20',
   'site.js?v=v18',
   'assets/avatar-d1d2.png?v=v18',
   'assets/skyline-lines.png?v=v18',
