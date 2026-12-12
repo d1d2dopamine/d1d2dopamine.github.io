@@ -1,7 +1,8 @@
 'use strict';
 
-const CACHE = 'd1d2dopamine-site-v20';
+const CACHE = 'd1d2dopamine-site-v21';
 const PREFIX = 'd1d2dopamine-site-';
+const SKYLINE = 'assets/skyline-lines.png';
 const SHELL = [
   './',
   'index.html',
@@ -13,14 +14,17 @@ const SHELL = [
   'styles.css?v=v20',
   'site.js?v=v18',
   'assets/avatar-d1d2.png?v=v18',
-  'assets/skyline-lines.png?v=v18',
+  SKYLINE,
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => Promise.allSettled(
-        SHELL.map(path => cache.add(new Request(new URL(path, self.registration.scope), { cache: 'reload' })))
+      // Never retire a working offline shell after a partial download.
+      .then(cache => cache.addAll(
+        SHELL.map(path => new Request(new URL(path, self.registration.scope), {
+          cache: path === SKYLINE ? 'default' : 'reload',
+        }))
       ))
       .then(() => self.skipWaiting())
   );
@@ -59,14 +63,13 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(req);
-    const update = fetch(new Request(req, { cache: 'no-cache' }))
-      .then(fresh => {
-        if (fresh.ok) {
-          event.waitUntil(cache.put(req, fresh.clone()));
-        }
-        return fresh;
-      })
-      .catch(() => cached);
+    // Reuse fresh HTTP image responses; still revalidate versioned assets.
+    const update = fetch(req.destination === 'image' && !url.search
+      ? req : new Request(req, { cache: 'no-cache' }));
+    // A hit can finish respondWith before the network response arrives.
+    event.waitUntil(update.then(fresh => {
+      if (fresh.ok) return cache.put(req, cached ? fresh : fresh.clone());
+    }).catch(() => {}));
     return cached || update;
   })());
 });
