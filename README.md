@@ -6,16 +6,44 @@ A small bilingual portfolio for my apps, tools and research. GitHub Pages serves
 
 ## Run locally
 
-Open `index.html` or `ru.html` directly for a quick look. To check navigation and offline behavior over HTTP, run this from the repository root:
+Open `index.html` or `ru.html` for a quick look. Direct file access skips the service worker. For offline testing, run this from the repository root:
 
 ```sh
 python3 -m http.server --bind 127.0.0.1 8000
 ```
 
-Then open `http://localhost:8000/` or `http://localhost:8000/ru.html`. Press Ctrl+C to stop the server. No installation or build is needed for preview.
+Open `http://127.0.0.1:8000/` or `http://127.0.0.1:8000/ru.html`. Press Ctrl+C to stop the server. No build is needed for a preview.
 
 ## Make a change
 
-Edit [scripts/build.py](scripts/build.py) for shared copy or page markup, then run `python3 scripts/build.py` to regenerate the committed HTML. Styles live in [styles.css](styles.css), navigation and filters in [site.js](site.js), and offline caching in [sw.js](sw.js). Keep the English and Russian pages in sync.
+- Edit copy and markup in [scripts/build.py](scripts/build.py). Keep English and Russian in sync.
+- When changing [styles.css](styles.css) or [site.js](site.js), bump `STYLE_V` or `SCRIPT_V` in the generator. Update the matching URL in `VERSIONED` and bump `CACHE` in [sw.js](sw.js).
+- Run `python3 -B scripts/build.py`. Commit the regenerated pages with the source. In the same commit, describe any visible changes under **Unreleased** in the [Changelog](CHANGELOG.md).
+- If the checks change, update the commands below to match the workflow.
 
-See [the project guide](AGENTS.md) for quick checks and [third-party notices](THIRD_PARTY_NOTICES.md) for bundled assets.
+## Check the generated pages
+
+From a clean checkout, run these commands in a POSIX shell with Git, Python 3.10+ and Node.js. The first command rewrites all seven HTML files.
+
+```sh
+python3 -B scripts/build.py
+git diff --exit-code -- '*.html'
+test -z "$(git ls-files --others --exclude-standard -- '*.html')"
+node --check site.js
+node --check sw.js
+python3 -B scripts/check_links.py
+```
+
+Both Git checks should pass without output. [The link checker](scripts/check_links.py) verifies local files, project links, language pairs and offline asset URLs without contacting external sites.
+
+[Check portfolio](.github/workflows/portfolio-check.yml) runs these checks on pushes to `work/portfolio-mobile-20261212`. A green run does not publish to GitHub Pages or test a browser.
+
+## Try it offline
+
+1. Open the local English home page in Chrome. Under **DevTools → Application → Service Workers**, wait for `sw.js` to activate. Leave **Bypass for network** off.
+2. Select **Offline**. Open **Projects → Jump to a project → Kyorin**, then choose **RU**. The Russian page should open at `projects-ru.html#kyorin` with Kyorin in view.
+3. Reload normally, not with Shift. Check that the page still has its styling and **Обо мне** opens. Turn **Offline** off and reload before stopping the server.
+
+This tests a lost connection, not a server error. The worker saves all six English and Russian pages and the root URL. Extra images and fonts may need a prior visit. External downloads still need a connection.
+
+See [the project guide](AGENTS.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
