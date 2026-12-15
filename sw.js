@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'd1d2dopamine-site-v23';
+const CACHE = 'd1d2dopamine-site-v24';
 const PREFIX = 'd1d2dopamine-site-';
 const SHELL = [
   './',
@@ -13,6 +13,28 @@ const SHELL = [
   'frame.css',
   'frame.js',
   'assets/frame.png',
+  'assets/covers/manchester.jpg',
+  'assets/covers/end-of-the-world.jpg',
+  'assets/covers/the-hunt.jpg',
+  'assets/covers/kids.jpg',
+  'assets/covers/bleeder.jpg',
+  'assets/covers/500-days.jpg',
+  'assets/covers/mysterious-skin.jpg',
+  'assets/covers/chronicle.jpg',
+  'assets/covers/lie.png',
+  'assets/covers/blimeydog.jpg',
+  'assets/covers/osk.jpg',
+  'assets/covers/fakemink.jpg',
+  'assets/covers/crucify-april.jpg',
+  'assets/covers/xaviersobased.jpg',
+  'assets/covers/feng.png',
+  'assets/covers/cranes.jpg',
+  'assets/covers/kanye-west.jpg',
+  'assets/covers/nettspend.jpg',
+  'assets/covers/llondon-actress.jpg',
+  'assets/covers/albert-kabuu.jpg',
+  'assets/covers/yung-lean.jpg',
+  'assets/covers/kid-cudi.jpg',
   'assets/fonts/poiret-one-latin-400-normal.woff2',
   'assets/fonts/poiret-one-cyrillic-400-normal.woff2',
   'assets/fonts/manrope-latin-400-normal.woff2',

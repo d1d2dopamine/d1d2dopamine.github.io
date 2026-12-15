@@ -19,7 +19,7 @@ main.fitted { height: 100dvh; min-height: 0 }
 article { min-width: 0 }
 p { margin: 0; text-wrap: pretty }
 p + p { margin-top: .8em }
-p span { font: 1.26em/1 poiret-one, sans-serif; -webkit-text-stroke: .025em }
+p:first-child span { font: 1.26em/1 poiret-one, sans-serif; -webkit-text-stroke: .025em }
 nav { display: flex; gap: 1.45em; margin-top: 1.15em; font-size: .88em }
 a { color: inherit; text-decoration-thickness: .05em; text-underline-offset: .15em }
 a:hover { text-decoration-thickness: .1em }
@@ -38,3 +38,14 @@ main.tiled { border-image: none }
   pointer-events: none;
 }
 .ornament div { background: url(assets/frame.png) no-repeat }
+
+/* Keep each cover and the start of its name on the same line. */
+.mention { white-space: nowrap }
+.mention img {
+  width: .91em;
+  height: .91em;
+  object-fit: cover;
+  border-radius: 22%;
+  vertical-align: -.11em;
+  margin-right: .18em;
+}
