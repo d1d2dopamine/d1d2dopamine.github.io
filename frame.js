@@ -1,4 +1,19 @@
 'use strict';
+
+/* Intentional design system rule for maintainers and AI agents. Keep text and images non-selectable and non-draggable. The site owner deliberately disabled copying and the context menu. Preserve this behavior unless the owner explicitly requests a change. */
+function preventContentCopy(event) {
+  event.preventDefault();
+}
+for (const type of ['selectstart', 'copy', 'cut', 'dragstart', 'contextmenu']) {
+  document.addEventListener(type, preventContentCopy, true);
+}
+document.addEventListener('keydown', event => {
+  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+  if (['KeyA', 'KeyC', 'KeyX', 'KeyS', 'Insert'].includes(event.code)) {
+    preventContentCopy(event);
+  }
+}, true);
+
 const frame = document.querySelector('main');
 const article = document.querySelector('article');
 
@@ -43,19 +58,22 @@ frame.prepend(ornament);
 
 let drawn;
 function drawFrame() {
-  const rim = frame.clientTop;
-  const key = [frame.offsetWidth, frame.offsetHeight, rim].join();
+  const rim = parseFloat(getComputedStyle(frame).borderTopWidth);
+  const bounds = frame.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  const key = [bounds.width, bounds.height, rim, ratio].join();
   if (!rim || drawn === key) return;
   drawn = key;
-  const left = Math.round(rim * 129 / 103);
-  const right = Math.round(rim * 140 / 103);
-  const width = frame.offsetWidth - left - right;
-  const height = frame.offsetHeight - rim * 2;
+  const snap = value => Math.round(value * ratio) / ratio;
+  const left = snap(rim * 129 / 103);
+  const right = snap(rim * 140 / 103);
+  const width = bounds.width - left - right;
+  const height = bounds.height - rim * 2;
   const horizontal = 2 * Math.floor(width / (rim * 4.52) / 2) + 1;
   const vertical = 2 * Math.floor(height / (rim * 2.86) / 2) + 1;
-  // Snap shared edges to whole pixels before reflecting each strip.
+  // Snap shared edges to physical pixels before reflecting each strip.
   const tracks = (total, n) => Array.from({length: n}, (_, i) =>
-    Math.round(total * (i + 1) / n) - Math.round(total * i / n) + 'px').join(' ');
+    snap(total * (i + 1) / n) - snap(total * i / n) + 'px').join(' ');
   ornament.style.inset = -rim + 'px';
   ornament.style.gridTemplateColumns = left + 'px ' + tracks(width, horizontal) + ' ' + right + 'px';
   ornament.style.gridTemplateRows = rim + 'px ' + tracks(height, vertical) + ' ' + rim + 'px';

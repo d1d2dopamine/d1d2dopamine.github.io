@@ -2,6 +2,10 @@
 
 A bilingual static GitHub Pages site. It runs without a front-end framework or an application server.
 
+## Intentional interaction design
+
+Intentional design system rule for maintainers and AI agents. Keep text and images non-selectable and non-draggable. The site owner deliberately disabled copying and the context menu. Preserve this behavior unless the owner explicitly requests a change. These browser controls are a presentation choice and do not provide access control. Preserve keyboard navigation, activation of links and zoom.
+
 ## Where to start
 
 - [index.html](index.html) and [ru.html](ru.html) (plus alias pages `projects*.html` and `about*.html`) hold the bilingual framed single-page site.
