@@ -1,9 +1,11 @@
-@font-face { font-family: Vollkorn; font-style: normal; src: url(assets/fonts/vollkorn-latin-400-normal.woff2); font-display: swap; }
-@font-face { font-family: Vollkorn; font-style: normal; src: url(assets/fonts/vollkorn-cyrillic-400-normal.woff2); font-display: swap; unicode-range: U+0400-045F,U+0490-0491,U+2116; }
-@font-face { font-family: Vollkorn; font-style: italic; src: url(assets/fonts/vollkorn-latin-400-italic.woff2); font-display: swap; }
-@font-face { font-family: Vollkorn; font-style: italic; src: url(assets/fonts/vollkorn-cyrillic-400-italic.woff2); font-display: swap; unicode-range: U+0400-045F,U+0490-0491,U+2116; }
+@font-face { font-family: poiret-one; font-weight: 400; src: url(assets/fonts/poiret-one-latin-400-normal.woff2); font-display: swap; }
+@font-face { font-family: poiret-one; font-weight: 400; src: url(assets/fonts/poiret-one-cyrillic-400-normal.woff2); font-display: swap; unicode-range: U+0400-045F,U+0490-0491,U+2116; }
+@font-face { font-family: manrope; font-weight: 400; src: url(assets/fonts/manrope-latin-400-normal.woff2); font-display: swap; }
+@font-face { font-family: manrope; font-weight: 400; src: url(assets/fonts/manrope-cyrillic-400-normal.woff2); font-display: swap; unicode-range: U+0400-045F,U+0490-0491,U+2116; }
+@font-face { font-family: manrope; font-weight: 600; src: url(assets/fonts/manrope-latin-600-normal.woff2); font-display: swap; }
+@font-face { font-family: manrope; font-weight: 600; src: url(assets/fonts/manrope-cyrillic-600-normal.woff2); font-display: swap; unicode-range: U+0400-045F,U+0490-0491,U+2116; }
 * { box-sizing: border-box }
-body { margin: 0; color: black; background: white; font: 16px/1.18 Vollkorn, Georgia, serif }
+body { margin: 0; color: black; background: white; font: 16px/1.26 manrope, sans-serif; letter-spacing: -.012em }
 main {
   --rim: 9vmin;
   border: var(--rim) solid transparent;
@@ -19,9 +21,10 @@ header, .intro, .columns { display: flex; justify-content: space-between; gap: 2
 header { align-items: baseline; margin-bottom: .35em }
 nav { display: flex; gap: 1.35em }
 h1,h2,h3,p,ul { margin: 0; font-weight: normal }
-h1 { font-size: 2.15em; letter-spacing: -.04em; line-height: 1 }
-h2 { font-size: 1.65em; margin: .35em 0 .12em; line-height: 1.1 }
-h3 { display: inline; font-size: 1.12em; font-style: italic; margin-right: .25em }
+h1,h2 { font-family: poiret-one, sans-serif; letter-spacing: -.025em; -webkit-text-stroke: .025em }
+h1 { font-size: 2.7em; line-height: 1 }
+h2 { font-size: 2em; margin: .35em 0 .12em; line-height: 1.1 }
+h3 { display: inline; font-size: 1.04em; font-weight: 600; margin-right: .25em }
 section div { margin-top: .54em }
 section div p { display: inline }
 section, .intro p { flex: 1; min-width: 0 }

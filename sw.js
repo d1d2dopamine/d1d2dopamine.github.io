@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'd1d2dopamine-site-v21';
+const CACHE = 'd1d2dopamine-site-v22';
 const PREFIX = 'd1d2dopamine-site-';
 const SHELL = [
   './',
@@ -13,10 +13,12 @@ const SHELL = [
   'frame.css',
   'frame.js',
   'assets/frame.png',
-  'assets/fonts/vollkorn-latin-400-normal.woff2',
-  'assets/fonts/vollkorn-cyrillic-400-normal.woff2',
-  'assets/fonts/vollkorn-latin-400-italic.woff2',
-  'assets/fonts/vollkorn-cyrillic-400-italic.woff2',
+  'assets/fonts/poiret-one-latin-400-normal.woff2',
+  'assets/fonts/poiret-one-cyrillic-400-normal.woff2',
+  'assets/fonts/manrope-latin-400-normal.woff2',
+  'assets/fonts/manrope-cyrillic-400-normal.woff2',
+  'assets/fonts/manrope-latin-600-normal.woff2',
+  'assets/fonts/manrope-cyrillic-600-normal.woff2',
 ];
 
 self.addEventListener('install', event => {
