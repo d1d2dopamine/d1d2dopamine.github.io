@@ -5,7 +5,7 @@
 @font-face { font-family: manrope; font-weight: 600; src: url(assets/fonts/manrope-latin-600-normal.woff2); font-display: swap; }
 @font-face { font-family: manrope; font-weight: 600; src: url(assets/fonts/manrope-cyrillic-600-normal.woff2); font-display: swap; unicode-range: U+0400-045F,U+0490-0491,U+2116; }
 * { box-sizing: border-box }
-body { margin: 0; color: black; background: white; font: 16px/1.26 manrope, sans-serif; letter-spacing: -.012em }
+body { margin: 0; color: black; background: white; font: 16px/1.37 manrope, sans-serif; letter-spacing: -.012em }
 main {
   --rim: 9vmin;
   border: var(--rim) solid transparent;
@@ -17,27 +17,17 @@ main {
 }
 main.fitted { height: 100dvh; min-height: 0 }
 article { min-width: 0 }
-header, .intro, .columns { display: flex; justify-content: space-between; gap: 2.4vw }
-header { align-items: baseline; margin-bottom: .35em }
-nav { display: flex; gap: 1.35em }
-h1,h2,h3,p,ul { margin: 0; font-weight: normal }
-h1,h2 { font-family: poiret-one, sans-serif; letter-spacing: -.025em; -webkit-text-stroke: .025em }
-h1 { font-size: 2.7em; line-height: 1 }
-h2 { font-size: 2em; margin: .35em 0 .12em; line-height: 1.1 }
-h3 { display: inline; font-size: 1.04em; font-weight: 600; margin-right: .25em }
-section div { margin-top: .54em }
-section div p { display: inline }
-section, .intro p { flex: 1; min-width: 0 }
-a { color: inherit; text-decoration-thickness: .055em; text-underline-offset: .13em }
-a:hover { text-decoration-thickness: .12em }
-ul { padding: 0; list-style: none }
-li { display: inline }
-li + li::before { content: "·  " }
+p { margin: 0; text-wrap: pretty }
+p + p { margin-top: .8em }
+p span { font: 1.26em/1 poiret-one, sans-serif; -webkit-text-stroke: .025em }
+nav { display: flex; gap: 1.45em; margin-top: 1.15em; font-size: .88em }
+a { color: inherit; text-decoration-thickness: .05em; text-underline-offset: .15em }
+a:hover { text-decoration-thickness: .1em }
+p a { font-weight: 600 }
 @media (max-aspect-ratio: 4/5) {
   main { --rim: 7vmin; padding: 2vmin 4vmin }
-  .intro, .columns { display: block }
-  .intro p + p { margin-top: .3em }
-  section div { margin-top: .4em }
+  body { line-height: 1.29 }
+  nav { font-size: 1em }
 }
 main { position: relative }
 main.tiled { border-image: none }
