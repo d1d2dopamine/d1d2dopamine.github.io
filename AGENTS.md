@@ -4,18 +4,18 @@ A bilingual static GitHub Pages site. It runs without a front-end framework or a
 
 ## Where to start
 
-- [scripts/build.py](scripts/build.py) is the source for the seven committed HTML entry pages. Edit it when changing shared markup, metadata, or copy and regenerate the pages.
-- [styles.css](styles.css) controls presentation; [site.js](site.js) covers navigation and project filters; [sw.js](sw.js) owns offline caching.
+- [index.html](index.html) and [ru.html](ru.html) (plus alias pages `projects*.html` and `about*.html`) hold the bilingual framed single-page site.
+- [frame.css](frame.css) controls presentation; [frame.js](frame.js) handles frame tiling and viewport text fitting; [styles.css](styles.css) styles [404.html](404.html); [sw.js](sw.js) owns offline caching.
 - Keep corresponding English and Russian pages in sync and preserve ordinary links for clients without JavaScript. If a browser asset changes, keep the page URLs and service-worker cache in sync.
 
 ## Fast checks
 
 ```sh
-node --check site.js
+node --check frame.js
 node --check sw.js
 ```
 
-Run `python3 scripts/build.py` when you intentionally regenerate the pages. For a browser preview, run `python3 -m http.server --bind 127.0.0.1 8000` from the repository root and keep it open only while checking. Verify both languages, narrow screens and filter/navigation changes when relevant.
+For a browser preview, run `python3 -m http.server --bind 127.0.0.1 8000` from the repository root and keep it open only while checking. Verify both languages and narrow screens when relevant.
 
 ## Working agreement
 
