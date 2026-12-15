@@ -11,11 +11,9 @@ main {
   border: var(--rim) solid transparent;
   border-image: url(assets/frame.png) 103 140 104 129 / 1 1.36 1 1.25 round;
   padding: 1.3vmin 4.7vmin;
-  min-height: 100dvh;
   display: grid;
   align-items: center;
 }
-main.fitted { height: 100dvh; min-height: 0 }
 article { min-width: 0 }
 p { margin: 0; text-wrap: pretty }
 p + p { margin-top: .8em }
@@ -98,3 +96,53 @@ main.tiled { border-image: none }
 .cover.albert-kabuu { --zoom: 1.18; --focus: 93% 48% }
 .cover.yung-lean { --zoom: 1.19; --focus: 49% 62% }
 .cover.kid-cudi { --zoom: 1.7; --focus: 56% 13% }
+
+/* Keep the page fixed without cancelling clicks, keyboard events or pinch zoom. */
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
+}
+body {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  touch-action: pinch-zoom;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+main {
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+/* Reclaim space for text on older phones and in short landscape windows. */
+main.compact {
+  --rim: 5vmin;
+  padding: 1vmin 3vmin;
+  line-height: 1.24;
+}
+main.compact p + p { margin-top: .5em }
+main.compact nav { margin-top: .35em }
+.size-error {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 4vmin;
+  place-content: center;
+  justify-items: center;
+  background: white;
+  text-align: center;
+  font: 400 min(18px, 5vw, 8vh)/1.4 manrope, sans-serif;
+}
+.size-error strong { font-weight: 600; font-size: 1.15em }
+.size-error span { margin-top: .4em; max-width: 24em; text-wrap: balance }
+main.too-small { visibility: hidden }
+main.too-small + .size-error { display: grid }
+/* This fallback also works before JavaScript runs. */
+@media (max-width: 259px), (max-height: 219px) {
+  main { display: none }
+  .size-error { display: grid }
+}

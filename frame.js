@@ -2,24 +2,38 @@
 const frame = document.querySelector('main');
 const article = document.querySelector('article');
 
-// Fit the entire text after font loading and whenever the viewport changes.
+// Only fit the article above the reading floor. Measure the actual language,
+// font metrics and line wrapping instead of guessing from the device model.
+const minSize = 12;
 function fit() {
-  frame.classList.add('fitted');
-  const css = getComputedStyle(frame);
-  const height = frame.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
-  let low = 1, high = Math.max(innerWidth, innerHeight) / 12;
-  while (high - low > 0.02) {
+  frame.classList.remove('compact');
+  article.style.fontSize = minSize + 'px';
+  const fits = () => article.getBoundingClientRect().height <= available &&
+    article.scrollWidth <= article.clientWidth;
+  const space = () => {
+    const style = getComputedStyle(frame);
+    return frame.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  };
+  let available = space();
+  if (!fits()) {
+    frame.classList.add('compact');
+    available = space();
+    if (!fits()) return false;
+  }
+
+  // The text is fixed. Start near its expected size and stop below 0.1px.
+  let low = minSize;
+  let high = Math.max(13, Math.sqrt(available * article.clientWidth) / 22);
+  while (high - low > .08) {
     const size = (low + high) / 2;
     article.style.fontSize = size + 'px';
-    if (article.getBoundingClientRect().height <= height && article.scrollWidth <= article.clientWidth)
-      low = size;
+    if (fits()) low = size;
     else high = size;
   }
   article.style.fontSize = low + 'px';
+  return true;
 }
-fit();
-document.fonts.ready.then(fit);
-window.addEventListener('resize', fit);
+
 // Mirror alternate strips so the scrollwork meets at matching pixels.
 // Odd counts keep both ends aligned with the original corners.
 const ornament = document.createElement('div');
@@ -27,8 +41,12 @@ ornament.className = 'ornament';
 ornament.setAttribute('aria-hidden', 'true');
 frame.prepend(ornament);
 
+let drawn;
 function drawFrame() {
   const rim = frame.clientTop;
+  const key = [frame.offsetWidth, frame.offsetHeight, rim].join();
+  if (!rim || drawn === key) return;
+  drawn = key;
   const left = Math.round(rim * 129 / 103);
   const right = Math.round(rim * 140 / 103);
   const width = frame.offsetWidth - left - right;
@@ -58,8 +76,28 @@ function drawFrame() {
   }
   frame.classList.add('tiled');
 }
-drawFrame();
-window.addEventListener('resize', drawFrame);
+
+// The fixed body follows dynamic browser bars. Observe it, not the content
+// being resized, so font fitting cannot trigger a resize loop.
+let previousWidth, previousHeight;
+function layout(force = false) {
+  const { width, height } = document.body.getBoundingClientRect();
+  if (!force && width === previousWidth && height === previousHeight) return;
+  previousWidth = width;
+  previousHeight = height;
+  if (!frame.clientWidth) return; // CSS already shows the small-window message.
+  const visible = fit();
+  frame.classList.toggle('too-small', !visible);
+  if (visible) drawFrame();
+}
+layout();
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => layout(true));
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => layout()).observe(document.body);
+} else {
+  window.addEventListener('resize', () => layout());
+}
+
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:' && window.isSecureContext) {
     const register = () => {

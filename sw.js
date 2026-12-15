@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'd1d2dopamine-site-v26';
+const CACHE = 'd1d2dopamine-site-v27';
 const PREFIX = 'd1d2dopamine-site-';
 const SHELL = [
   './',
