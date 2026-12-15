@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'd1d2dopamine-site-v25';
+const CACHE = 'd1d2dopamine-site-v26';
 const PREFIX = 'd1d2dopamine-site-';
 const SHELL = [
   './',
@@ -13,6 +13,10 @@ const SHELL = [
   'frame.css',
   'frame.js',
   'assets/frame.png',
+  'assets/contact/github.svg',
+  'assets/contact/x.svg',
+  'assets/contact/gmail.png',
+  'assets/contact/translate.svg',
   'assets/covers/manchester.jpg',
   'assets/covers/end-of-the-world.jpg',
   'assets/covers/the-hunt.jpg',

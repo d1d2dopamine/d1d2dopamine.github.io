@@ -20,14 +20,31 @@ article { min-width: 0 }
 p { margin: 0; text-wrap: pretty }
 p + p { margin-top: .8em }
 p:first-child span { font: 1.26em/1 poiret-one, sans-serif; -webkit-text-stroke: .025em }
-nav { display: flex; gap: 1.45em; margin-top: 1.15em; font-size: .88em }
+nav {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  margin-top: .82em;
+  margin-left: -.25em;
+}
+nav a {
+  display: grid;
+  place-items: center;
+  width: max(1.6em, 34px);
+  height: max(1.6em, 34px);
+  opacity: .84;
+}
+nav img { width: 1.1em; height: 1.1em; object-fit: contain; filter: brightness(0) }
+nav img[src$="/x.svg"] { width: 1em; height: 1em }
+nav img[src$="/gmail.png"], nav img[src$="/translate.svg"] { width: 1.28em; height: 1.28em }
+nav a:hover, nav a:focus-visible { opacity: 1 }
+nav a:focus-visible { outline: 2px solid #795322; outline-offset: 1px }
 a { color: inherit; text-decoration-thickness: .05em; text-underline-offset: .15em }
 a:hover { text-decoration-thickness: .1em }
 p a { font-weight: 600 }
 @media (max-aspect-ratio: 4/5) {
   main { --rim: 7vmin; padding: 2vmin 4vmin }
   body { line-height: 1.29 }
-  nav { font-size: 1em }
 }
 main { position: relative }
 main.tiled { border-image: none }
