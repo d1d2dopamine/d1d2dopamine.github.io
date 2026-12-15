@@ -6,7 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://d1d2dopamine.is-a.dev"
-ASSET_V = "v16"
+ASSET_V = "v18"
+ERROR_ASSET_V = "v17"
+STYLE_V = "v20"
 PROJECT_TECH = {
     "ikna": [
         ("assets/tech/android.png", "Android 10+"),
@@ -103,8 +105,12 @@ CONTENT = {
             "category_label": "App",
             "url": "https://github.com/d1d2dopamine/ikna",
             "release_url": "https://github.com/d1d2dopamine/ikna/releases/latest",
-            "desc": "An open-source flashcard app for learning languages and other subjects in context. FSRS-6 schedules reviews, riar-manage regulates daily workload, and all history stays locally on your device.",
-            "context": "Built so attention goes into learning, with almost no time spent managing queues, streaks, or accounts.",
+            "desc": "Open-source flashcards for language learning and more. Learn phrases in context, follow a daily review plan, and study offline without an account.",
+            "example_label": "Example card",
+            "example_translation": "The trip was long; however, it was worth it.",
+            "cta_android": "Download for Android",
+            "install_hint": "On Android, open the downloaded APK. If prompted, allow installs from the app you used to open the file.",
+            "cta_android_legacy": "32-bit Android APK",
             "tags": ["Android 10+", "Windows", "Linux", "FSRS-6", "Local-first", "GPL-3.0"],
             "cta_release": "Latest release",
             "cta_repo": "GitHub",
@@ -241,8 +247,12 @@ CONTENT = {
             "category_label": "Приложение",
             "url": "https://github.com/d1d2dopamine/ikna",
             "release_url": "https://github.com/d1d2dopamine/ikna/releases/latest",
-            "desc": "Открытое приложение карточек для изучения языков и других тем в контексте. Повторения планирует FSRS-6, дневную нагрузку регулирует riar-manage, а вся история хранится локально на устройстве.",
-            "context": "Сделано так, чтобы внимание уходило на обучение, а не на возню с очередями, аккаунтами и искусственными сериями.",
+            "desc": "Карточки с открытым исходным кодом для изучения языков и других тем. Учи выражения на примерах, повторяй по дневному плану и занимайся офлайн, без аккаунта.",
+            "example_label": "Пример карточки",
+            "example_translation": "Поездка была долгой, но оно того стоило.",
+            "cta_android": "Скачать для Android",
+            "install_hint": "На Android открой скачанный APK. Если система попросит, разреши установку для приложения, из которого ты открыл файл.",
+            "cta_android_legacy": "APK для 32-битных устройств",
             "tags": ["Android 10+", "Windows", "Linux", "FSRS-6", "Оффлайн", "GPL-3.0"],
             "cta_release": "Последний релиз",
             "cta_repo": "GitHub",
@@ -385,7 +395,7 @@ def render_head(lang: str, page: str) -> str:
   <link rel="manifest" href="site.webmanifest?v={ASSET_V}">
   <link rel="preload" href="assets/fonts/geologica-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/geologica-semibold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v={ASSET_V}">
+  <link rel="stylesheet" href="styles.css?v={STYLE_V}">
 </head>"""
 
 
@@ -429,6 +439,7 @@ def render_footer(lang: str, page: str) -> str:
 def render_flagship(lang: str, heading_tag: str = "h3") -> str:
     f = CONTENT[lang]["flagship"]
     tech = render_tech_icons(f["name"])
+    download = f["release_url"] + "/download/"
     return f"""      <article class="flagship" data-category="{f['category']}">
         <div>
           <div class="flagship-head">
@@ -438,15 +449,22 @@ def render_flagship(lang: str, heading_tag: str = "h3") -> str:
             </div>
           </div>
           <p class="flagship-desc">{escape(f['desc'])}</p>
-          <p class="flagship-note">{escape(f['context'])}</p>
+          <figure class="flagship-example">
+            <figcaption>{escape(f['example_label'])}</figcaption>
+            <p lang="es">El viaje fue largo; <strong>sin embargo</strong>, valió la pena.</p>
+            <p>{escape(f['example_translation'])}</p>
+          </figure>
           <div class="meta-row">
             <span class="tag tag-accent">{escape(f['category_label'])}</span>
             {tech}
           </div>
           <div class="flagship-actions">
-            <a class="btn btn-primary" href="{f['release_url']}" rel="noopener">{escape(f['cta_release'])}</a>
-            <a class="btn" href="{f['url']}" rel="noopener">{escape(f['cta_repo'])}</a>
+            <a class="btn btn-primary" href="{download}ikna-android-arm64.apk" rel="noopener">{escape(f['cta_android'])}</a>
+            <a class="btn btn-primary" href="{download}ikna-windows-x64-setup.exe" rel="noopener">Windows x64</a>
+            <a class="btn btn-primary" href="{download}ikna-linux-x86_64.AppImage" rel="noopener">Linux AppImage</a>
           </div>
+          <p class="flagship-download-note">{escape(f['install_hint'])}</p>
+          <p class="flagship-download-note"><a href="{download}ikna-android-legacy32.apk" rel="noopener">{escape(f['cta_android_legacy'])}</a> · <a href="{download}ikna-windows-x64-portable.zip" rel="noopener">Windows portable ZIP</a> · <a href="{f['release_url']}" rel="noopener">{escape(f['cta_release'])}</a> · <a href="{f['url']}" rel="noopener">{escape(f['cta_repo'])}</a></p>
         </div>
         <figure class="flagship-media">
           <img src="assets/ikna-banner.png" alt="ikna — know / don’t know. we handle the rest." width="1600" height="500" loading="eager">
@@ -490,7 +508,6 @@ def build_home(lang: str) -> str:
     <section class="hero-wrap">
       <div class="container">
         <div class="hero-stage">
-          <img class="hero-skyline" src="assets/skyline-lines.png?v={ASSET_V}" alt="" width="584" height="336" decoding="async">
           <div class="hero-content">
             <h1>d1d2dopamine</h1>
             <p class="hero-lead">{escape(h['lead'])}</p>
@@ -617,11 +634,11 @@ def build_404() -> str:
   <meta name="theme-color" content="#041623">
   <meta name="robots" content="noindex">
   <title>Page not found — d1d2dopamine</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png?v={ASSET_V}">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v={ASSET_V}">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={ASSET_V}">
-  <link rel="manifest" href="/site.webmanifest?v={ASSET_V}">
-  <link rel="stylesheet" href="/styles.css?v={ASSET_V}">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png?v={ERROR_ASSET_V}">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v={ERROR_ASSET_V}">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={ERROR_ASSET_V}">
+  <link rel="manifest" href="/site.webmanifest?v={ERROR_ASSET_V}">
+  <link rel="stylesheet" href="/styles.css?v={STYLE_V}">
 </head>
 <body>
   <main id="content">
