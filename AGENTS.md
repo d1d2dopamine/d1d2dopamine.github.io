@@ -5,7 +5,7 @@ A bilingual static GitHub Pages site. It runs without a front-end framework or a
 ## Where to start
 
 - [index.html](index.html) and [ru.html](ru.html) (plus alias pages `projects*.html` and `about*.html`) hold the bilingual framed single-page site.
-- [frame.css](frame.css) controls presentation; [frame.js](frame.js) handles frame tiling and viewport text fitting; [styles.css](styles.css) styles [404.html](404.html); [sw.js](sw.js) owns offline caching.
+- [frame.css](frame.css) controls presentation; [frame.js](frame.js) handles frame tiling and viewport text fitting; [sw.js](sw.js) owns offline caching.
 - Keep corresponding English and Russian pages in sync and preserve ordinary links for clients without JavaScript. If a browser asset changes, keep the page URLs and service-worker cache in sync.
 
 ## Fast checks

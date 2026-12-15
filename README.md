@@ -16,6 +16,6 @@ Then open `http://localhost:8000/` or `http://localhost:8000/ru.html`. Press Ctr
 
 ## Make a change
 
-Edit [index.html](index.html) and [ru.html](ru.html) (along with the redirect/alias entry pages `projects*.html` and `about*.html` so both languages stay in sync). Styles live in [frame.css](frame.css) (and [styles.css](styles.css) for [404.html](404.html)), frame tiling and text fitting in [frame.js](frame.js), and offline caching in [sw.js](sw.js).
+Edit [index.html](index.html) and [ru.html](ru.html) (along with the alias pages `projects*.html`, `about*.html`, and [404.html](404.html) so everything stays in sync). Styles live in [frame.css](frame.css), frame tiling and text fitting in [frame.js](frame.js), and offline caching in [sw.js](sw.js).
 
 See [the project guide](AGENTS.md) for quick checks and [third-party notices](THIRD_PARTY_NOTICES.md) for bundled assets.
