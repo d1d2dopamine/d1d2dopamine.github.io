@@ -41,11 +41,43 @@ main.tiled { border-image: none }
 
 /* Keep each cover and the start of its name on the same line. */
 .mention { white-space: nowrap }
-.mention img {
+.cover {
+  display: inline-block;
   width: .91em;
   height: .91em;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 22%;
   vertical-align: -.11em;
   margin-right: .18em;
 }
+.cover img {
+  vertical-align: top;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--position, center);
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--focus, center);
+}
+
+/* Preserve the focal point in the square at every text size. */
+.cover.manchester { --position: 50% 91%; --zoom: 1.14; --focus: 50% 62% }
+.cover.end-of-the-world { --position: 50% 24%; --zoom: 1.22; --focus: 50% 48% }
+.cover.the-hunt { --position: 50% 0%; --zoom: 1.45; --focus: 62% 25% }
+.cover.kids { --position: 50% 27% }
+.cover.bleeder { --position: 50% 26% }
+.cover.summer { --position: 50% 0%; --zoom: 1.45; --focus: 50% 0% }
+.cover.mysterious-skin { --position: 50% 0%; --zoom: 1.68; --focus: 100% 14% }
+.cover.chronicle { --position: 50% 86%; --zoom: 1.18; --focus: 50% 52% }
+.cover.lie { --position: 50% 0%; --zoom: 1.65; --focus: 17% 36% }
+.cover.osk { --zoom: 1.75; --focus: 50% 6% }
+.cover.fakemink { --zoom: 1.18; --focus: 50% 42% }
+.cover.crucify-april { --zoom: 1.46; --focus: 33% 34% }
+.cover.xaviersobased { --zoom: 1.67; --focus: 88% 12% }
+.cover.feng { --zoom: 1.56; --focus: 50% 20% }
+.cover.kanye-west { --zoom: 1.23; --focus: 50% 36% }
+.cover.nettspend { --zoom: 1.15; --focus: 50% 32% }
+.cover.llondon-actress { --zoom: 1.82; --focus: 48% 14% }
+.cover.albert-kabuu { --zoom: 1.18; --focus: 93% 48% }
+.cover.yung-lean { --zoom: 1.19; --focus: 49% 62% }
+.cover.kid-cudi { --zoom: 1.7; --focus: 56% 13% }

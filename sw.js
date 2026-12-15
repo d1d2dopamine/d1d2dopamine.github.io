@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'd1d2dopamine-site-v24';
+const CACHE = 'd1d2dopamine-site-v25';
 const PREFIX = 'd1d2dopamine-site-';
 const SHELL = [
   './',
@@ -21,12 +21,12 @@ const SHELL = [
   'assets/covers/500-days.jpg',
   'assets/covers/mysterious-skin.jpg',
   'assets/covers/chronicle.jpg',
-  'assets/covers/lie.png',
+  'assets/covers/lie.jpg',
   'assets/covers/blimeydog.jpg',
   'assets/covers/osk.jpg',
   'assets/covers/fakemink.jpg',
-  'assets/covers/crucify-april.jpg',
-  'assets/covers/xaviersobased.jpg',
+  'assets/covers/crucify-april.png',
+  'assets/covers/xaviersobased.png',
   'assets/covers/feng.png',
   'assets/covers/cranes.jpg',
   'assets/covers/kanye-west.jpg',
