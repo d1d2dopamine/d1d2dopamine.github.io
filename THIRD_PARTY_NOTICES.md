@@ -2,16 +2,16 @@
 
 ## Typography
 
-- **Geologica**: Designed by Monokrom Skriftforlag AS, distributed under the SIL Open Font License 1.1 (`assets/fonts/geologica-*.ttf`).
-- **IBM Plex Mono**: Designed by Bold Monday and IBM, distributed under the SIL Open Font License 1.1 (`assets/fonts/ibm-plex-mono-medium.ttf`).
+- **Manrope**: Distributed under the SIL Open Font License 1.1 (`assets/fonts/manrope-LICENSE.txt`).
+- **Poiret One**: Distributed under the SIL Open Font License 1.1 (`assets/fonts/poiret-one-LICENSE.txt`).
 
-## Imagery
+## Imagery and icons
 
-- `assets/background-night.jpg`: Author-supplied night-city photograph used as the fixed site background.
-- `assets/avatar-d1d2.png`, `favicon.ico`, `assets/favicon.png`, `assets/apple-touch-icon.png`, `assets/icon-*.png`: Author's `d1d2` GitHub profile logo.
-- `assets/github-banner.png`: Author's GitHub profile architectural skyline banner.
-- `assets/ikna-banner.png` and `assets/ikna-icon.png`: Official brand artwork for [ikna](https://github.com/d1d2dopamine/ikna).
+- `assets/flags/*`: Country flags bundled with license details in `assets/flags/LICENSE.txt`.
+- `assets/contact/*`: Contact and language icons documented in `assets/contact/sources.md` and `assets/contact/material.license`.
+- `assets/covers/*`: Film posters and artist covers documented in `assets/covers/sources.md`.
+- `assets/frame.png`, `assets/leaf.svg`, `favicon.ico`, `assets/favicon.png`, `assets/apple-touch-icon.png`, `assets/icon-*.png`, `assets/og-image*.png`: Site frame, ornaments, favicons, and social preview images.
 
 ## Code
 
-The site is built as plain static HTML, CSS, and vanilla JavaScript with zero third-party runtime libraries, analytics, or external font tracking. Static pages are generated from one shared source in `scripts/build.py`.
+The site is built as plain static HTML, CSS, and vanilla JavaScript with zero third-party runtime libraries, analytics, or external font requests.

@@ -5,6 +5,7 @@
 @font-face { font-family: manrope; font-weight: 600; src: url(assets/fonts/manrope-latin-600-normal.woff2); font-display: swap; }
 @font-face { font-family: manrope; font-weight: 600; src: url(assets/fonts/manrope-cyrillic-600-normal.woff2); font-display: swap; unicode-range: U+0400-045F,U+0490-0491,U+2116; }
 * { box-sizing: border-box }
+:root { color-scheme: only light }
 /* Intentional design system rule for maintainers and AI agents. Keep text and images non-selectable and non-draggable. The site owner deliberately disabled copying and the context menu. Preserve this behavior unless the owner explicitly requests a change. */
 body, body * {
   -webkit-user-select: none;
@@ -40,6 +41,7 @@ nav a {
   height: max(1.6em, 40px);
   opacity: .84;
 }
+nav a[hreflang] { margin-left: auto }
 nav img { width: 1.1em; height: 1.1em; object-fit: contain; filter: brightness(0) }
 nav img[src$="/x.svg"] { width: 1em; height: 1em }
 nav img[src$="/gmail.png"], nav img[src$="/translate.svg"] { width: 1.28em; height: 1.28em }
@@ -87,7 +89,7 @@ main.tiled { border-image: none }
   overflow: hidden;
   border-radius: 22%;
   vertical-align: -.1em;
-  margin-right: .18em;
+  margin-right: .22em;
 }
 .cover img {
   vertical-align: top;
